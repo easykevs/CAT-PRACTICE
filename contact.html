@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - RepairApp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+
+    .input-field {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .input-field:focus {
+      border-color: #475569;
+      box-shadow: 0 0 0 3px rgba(71,85,105,0.1);
+    }
+
+    .info-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .icon-circle {
+      background: #fbbf24;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* Success message hidden by default */
+    #successMsg { display: none; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-slate-700 text-white px-6 py-3 flex items-center gap-8 shadow">
+    <div class="flex items-center gap-2 font-bold text-lg">
+      <span class="bg-white text-slate-700 rounded px-2 py-0.5 text-sm font-bold">🔧</span>
+      RepairApp
+    </div>
+    <div class="flex gap-6 ml-auto text-sm font-medium">
+      <a href="repairapp.html" class="hover:text-yellow-300 transition">Home</a>
+      <a href="#" class="hover:text-yellow-300 transition">service</a>
+      <a href="#" class="hover:text-yellow-300 transition">Book Repair</a>
+      <a href="contact.html" class="hover:text-yellow-300 transition">contact</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="bg-slate-700 text-white px-10 py-12 text-center">
+    <h1 class="text-3xl font-bold mb-2">Contact Us</h1>
+    <p class="text-gray-300 text-sm max-w-md mx-auto">Have a question or need a repair? Reach out and we'll get back to you as soon as possible.</p>
+  </section>
+
+  <!-- Main Content -->
+  <section class="max-w-5xl mx-auto px-6 py-14 grid grid-cols-1 md:grid-cols-2 gap-10">
+
+    <!-- LEFT: Contact Form -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+      <h2 class="text-xl font-bold text-slate-700 mb-6">Send us a message</h2>
+
+      <form id="contactForm" onsubmit="handleSubmit(event)" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-600 mb-1">Names</label>
+          <input type="text" placeholder="Enter your names" class="input-field" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-600 mb-1">Tel Number</label>
+          <input type="tel" placeholder="Enter your tel number" class="input-field" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-600 mb-1">Message</label>
+          <textarea rows="5" placeholder="Describe your issue..." class="input-field resize-none" required></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-yellow-400 text-slate-800 font-semibold py-2.5 rounded-lg hover:bg-yellow-300 transition text-sm">
+          Send Message
+        </button>
+      </form>
+
+      <!-- Success message -->
+      <div id="successMsg" class="mt-4 bg-green-50 border border-green-200 text-green-700 rounded-lg px-4 py-3 text-sm text-center">
+        ✅ Your message has been sent! We'll contact you shortly.
+      </div>
+    </div>
+
+    <!-- RIGHT: Info + Map -->
+    <div class="flex flex-col gap-6">
+
+      <!-- Contact Info Cards -->
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-4">
+        <h2 class="text-xl font-bold text-slate-700 mb-2">Get in touch</h2>
+
+        <div class="info-card">
+          <div class="icon-circle">📞</div>
+          <div>
+            <p class="font-semibold text-sm text-slate-700">Phone</p>
+            <p class="text-sm text-gray-500">0798887766</p>
+            <p class="text-sm text-gray-500">Mon–Sat, 8am – 6pm</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon-circle">✉️</div>
+          <div>
+            <p class="font-semibold text-sm text-slate-700">Email</p>
+            <p class="text-sm text-gray-500">kevin@gmail.com</p>
+            <p class="text-sm text-gray-500">We reply within 24 hours</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="icon-circle">📍</div>
+          <div>
+            <p class="font-semibold text-sm text-slate-700">Address</p>
+            <p class="text-sm text-gray-500">Kanombe, Kicukiro</p>
+            <p class="text-sm text-gray-500">Kigali, Rwanda</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Embed -->
+      <div class="rounded-2xl overflow-hidden shadow-sm border border-gray-100 flex-1 min-h-56">
+        <iframe
+          title="RepairApp Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.4901!2d30.1539!3d-1.9823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca6d37e000001%3A0x5d2a3c3c3c3c3c3c!2sKanombe%2C%20Kicukiro%2C%20Kigali%2C%20Rwanda!5e0!3m2!1sen!2srw!4v1700000000000!5m2!1sen!2srw"
+          width="100%" height="100%" style="min-height:220px; border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-700 text-gray-300 text-center py-5 text-xs mt-4">
+    © 2025 RepairApp. All rights reserved. &nbsp;|&nbsp; Fast &amp; Reliable Repair Service
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const name = form[0].value;
+      const tel = form[1].value;
+      const message = form[2].value;
+
+      const subject = encodeURIComponent('RepairApp Inquiry');
+      const body = encodeURIComponent(
+        'Name: ' + name + '\nTel: ' + tel + '\n\nMessage:\n' + message
+      );
+
+      window.location.href = 'mailto:support@repairapp.com?subject=' + subject + '&body=' + body;
+
+      form.reset();
+      document.getElementById('successMsg').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+      }, 5000);
+    }
+  </script>
+
+</body>
+</html>
